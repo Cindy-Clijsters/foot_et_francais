@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foot &amp; Français — Word kampioen!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== TOPBAR (HUD) ===================== -->
+<header id="hud" class="hud hidden">
+  <button class="hud-btn" id="btnHome" title="Naar de campagne">🏟️</button>
+  <div class="hud-stats">
+    <span class="hud-stat" title="Level"><span class="ico">⭐</span><span id="hudLevel">1</span></span>
+    <span class="hud-stat" title="XP">
+      <span class="ico">⚡</span>
+      <span class="xpbar"><span id="hudXpFill" class="xpfill"></span></span>
+      <span id="hudXp">0</span>
+    </span>
+    <span class="hud-stat" title="Munten"><span class="ico">🪙</span><span id="hudCoins">0</span></span>
+    <span class="hud-stat" title="Trofeeën"><span class="ico">🏆</span><span id="hudTrophies">0</span></span>
+  </div>
+  <button class="hud-btn" id="btnProfile" title="Mijn speler">👕</button>
+</header>
+
+<main id="app">
+
+  <!-- ===================== STARTSCHERM ===================== -->
+  <section id="screen-start" class="screen">
+    <div class="stadium-hero">
+      <div class="hero-lights"><span></span><span></span><span></span><span></span></div>
+      <h1 class="game-title">FOOT <span class="amp">&amp;</span> FRANÇAIS</h1>
+      <p class="tagline">Word de beste voetballer van Europa… in het Frans!</p>
+      <div class="hero-ball" id="heroBall">⚽</div>
+      <button class="btn-big btn-gold" id="btnStart">SPEEL ▸</button>
+      <button class="btn-big btn-ghost" id="btnHowTo">Hoe werkt het?</button>
+      <button class="btn-small btn-danger hidden" id="btnReset">Voortgang wissen</button>
+    </div>
+  </section>
+
+  <!-- ===================== UITLEG ===================== -->
+  <section id="screen-howto" class="screen hidden">
+    <div class="card">
+      <h2>Hoe werkt het?</h2>
+      <ul class="howto-list">
+        <li>🌍 Je bent een jonge voetballer. Scouts kijken toe!</li>
+        <li>🎯 Speel missies: penalty's, vrije trappen, dribbels, metro-ritten…</li>
+        <li>🇫🇷 Elk juist Frans antwoord = doelpunt, XP en munten.</li>
+        <li>🏆 Speel competities vrij: van straatvoetbal tot het WK.</li>
+        <li>🛍️ Koop schoenen, shirts en stadions op de transfermarkt.</li>
+        <li>🧠 Maak je een fout? Geen probleem: je krijgt uitleg en mag opnieuw proberen.</li>
+      </ul>
+      <button class="btn-big btn-gold" id="btnHowToBack">Begrepen!</button>
+    </div>
+  </section>
+
+  <!-- ===================== CAMPAGNE / COMPETITIES ===================== -->
+  <section id="screen-campaign" class="screen hidden">
+    <h2 class="screen-title">Kies je competitie</h2>
+    <div id="competitionList" class="competition-list"></div>
+  </section>
+
+  <!-- ===================== LEVELS BINNEN COMPETITIE ===================== -->
+  <section id="screen-levels" class="screen hidden">
+    <button class="btn-back" id="btnBackCampaign">◂ Competities</button>
+    <h2 class="screen-title" id="levelsTitle"></h2>
+    <div id="levelList" class="level-list"></div>
+  </section>
+
+  <!-- ===================== MISSIE / VRAAGSCHERM ===================== -->
+  <section id="screen-mission" class="screen hidden">
+    <div class="mission-top">
+      <button class="btn-back" id="btnQuitMission">◂ Stop</button>
+      <div class="mission-progress"><div id="missionFill" class="mission-fill"></div></div>
+      <div class="mission-score">⚽ <span id="missionGoals">0</span></div>
+    </div>
+    <div class="mission-stage" id="missionStage">
+      <!-- dynamisch: veld, doel, metro, kleedkamer... -->
+    </div>
+    <div class="mission-panel">
+      <div class="mission-coach" id="missionInstruction"></div>
+      <div class="mission-question" id="missionQuestion"></div>
+      <div class="mission-answers" id="missionAnswers"></div>
+      <div class="mission-feedback hidden" id="missionFeedback"></div>
+      <button class="btn-big btn-gold hidden" id="btnNextQ">Volgende ▸</button>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTAAT ===================== -->
+  <section id="screen-result" class="screen hidden">
+    <div class="card result-card">
+      <h2 id="resultTitle">Wedstrijd gespeeld!</h2>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-stars" id="resultStars"></div>
+      <div class="result-rewards" id="resultRewards"></div>
+      <div id="resultBadges"></div>
+      <button class="btn-big btn-gold" id="btnResultNext">Verder ▸</button>
+      <button class="btn-big btn-ghost" id="btnResultRetry">Opnieuw spelen</button>
+    </div>
+  </section>
+
+  <!-- ===================== PROFIEL / SPELER ===================== -->
+  <section id="screen-profile" class="screen hidden">
+    <button class="btn-back" id="btnBackProfile">◂ Terug</button>
+    <h2 class="screen-title">Mijn speler</h2>
+    <div class="profile-grid">
+      <div class="card">
+        <div class="player-avatar" id="playerAvatar">🧑‍🦱</div>
+        <div class="player-kit" id="playerKit"></div>
+        <h3 id="playerClub">Straatclub</h3>
+        <p id="playerRank"></p>
+      </div>
+      <div class="card">
+        <h3>🏅 Badges</h3>
+        <div id="badgeList" class="badge-list"></div>
+      </div>
+      <div class="card">
+        <h3>📊 Mijn Franse skills</h3>
+        <div id="skillList" class="skill-list"></div>
+      </div>
+      <div class="card">
+        <h3>🛍️ Transfermarkt</h3>
+        <p class="muted">Koop uitrusting met je munten. Elk item kost ook een beetje Franse kennis!</p>
+        <div id="shopList" class="shop-list"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Confetti-laag -->
+<canvas id="confetti"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
